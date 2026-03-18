@@ -144,10 +144,20 @@ int main(){
                     fclose(bantuRoti);
                     cout << "\nData telah tersimpan\n";
                 } else if (pilihMenuBaker == 2){
+                    FILE *bantuRoti;
+                    bantuRoti = fopen("roti.txt", "r");
+                    
+                    if (bantuRoti == NULL){
+                        return 1;
+                    }
+                    int jml = 0;
+                    while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
+                        jml++;
+                    }
+                    fclose(bantuRoti);
                     int jumlahDataRoti, pilihMetode;
                     
-                    cout << "\nMasukkan jumlah data roti : ";
-                    cin >> jumlahDataRoti;
+                    cout << "\nJumlah data roti : " << jml << endl;
                     cout << "Pilih Metode Lihat : " << endl;
                     cout << "1. Ascending" << endl;
                     cout << "2. Descending" << endl;
@@ -156,19 +166,6 @@ int main(){
                     cout << endl;
                     
                     if (pilihMetode == 1){
-                        FILE *bantuRoti;
-                        bantuRoti = fopen("roti.txt", "r");
-                        
-                        if (bantuRoti == NULL){
-                            return 1;
-                        }
-                        
-                        int jml = 0;
-                        while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
-                            jml++;
-                        }
-                        fclose(bantuRoti);
-                        
                         for (int i = 0; i < (jml - 1); i++){
                             for (int j = 0; j < (jml - 1 - i); j++){
                                 if (dataRoti[j].harga > dataRoti[j+1].harga){
@@ -226,9 +223,7 @@ int main(){
                     }
                     fclose(bantuRoti);
                     
-                    int jumlahDataRoti;
-                    cout << "masukkan jumlah data roti : ";
-                    cin >> jumlahDataRoti;
+                    cout << "\nJumlah data roti : " << jml << endl;
                     
                     int idRoti;
                     cout << "masukkan id roti yang akan di edit : ";
@@ -286,10 +281,9 @@ int main(){
             char backMenu;
             do{
                 do{
-                    cout << "\n=============";
+                    cout << "=============";
                     cout << "\nWELCOME BUYER";
                     cout << "\n=============\n";
-                    cout << "WELCOME BUYER!" << endl;
                     cout << "1. Cari Roti" << endl;
                     cout << "2. Beli Roti" << endl;
                     cout << "3. Invoice Roti" << endl;
@@ -305,8 +299,16 @@ int main(){
                     int jumlahDataRoti, pilihMetode;
                     string namaCariRoti;
                     
-                    cout << "\nJumlah data roti : ";
-                    cin >> jumlahDataRoti;
+                    FILE *bantuRoti;
+                    bantuRoti = fopen("roti.txt", "r");
+                    
+                    int jml = 0;
+                    while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
+                        jml++;
+                    }
+                    fclose(bantuRoti);
+                    
+                    cout << "\nJumlah data roti : " << jml << endl;
                     cout << "\nPilih metode lihat :" << endl;
                     cout << "1. Sequential" << endl;
                     cout << "2. Binary" << endl;
@@ -316,32 +318,22 @@ int main(){
                     cin >> namaCariRoti;
                     
                     if (pilihMetode == 1){
-                        FILE *bantuRoti;
-                        bantuRoti = fopen("roti.txt", "r");
-                        
-                        int jml = 0;
-                        while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
-                            jml++;
-                        }
-                        fclose(bantuRoti);
-                        
                         bool found = false;
-                        for (int i = 0; i < jml; i++){
+                        int i = 0;
+                        while (i < jml){
                             if (namaCariRoti == dataRoti[i].nama){
                                 found = true;
                                 cout << "\nRoti ditemukan!" << endl;
+                                break;
                             }
+                            i++;
                         }
                         if (found){
-                            int i = 0;
-                            while (i < jml){
-                                cout << "\nID Roti : " << dataRoti[i].id;
-                                cout << "\nNama Roti : " << dataRoti[i].nama;
-                                cout << "\nHarga Roti : " << dataRoti[i].harga;
-                                cout << "\nStok Roti : " << dataRoti[i].stok;
-                                cout << endl;
-                                i++;
-                            }
+                            cout << "\nID Roti : " << dataRoti[i].id;
+                            cout << "\nNama Roti : " << dataRoti[i].nama;
+                            cout << "\nHarga Roti : " << dataRoti[i].harga;
+                            cout << "\nStok Roti : " << dataRoti[i].stok;
+                            cout << endl;
                         } else {
                             cout << "\nRoti tidak ditemukan :(\n" << endl;
                         }
@@ -355,6 +347,14 @@ int main(){
                         }
                         fclose(bantuRoti);
                         
+                        for (int i = 0; i < (jml - 1); i++){
+                            for (int j = 0; j < (jml - 1 - i); j++){
+                                int compare = strcmp(dataRoti[j].nama, dataRoti[j+1].nama);
+                                if (compare > 0){
+                                    swap(dataRoti[j], dataRoti[j+1]);
+                                }
+                            }
+                        }
                         int x = 0, y = jml, mid;
                         bool found = false;
 
@@ -373,44 +373,38 @@ int main(){
                             }
                         }
                         if (found){
-                            int i = 0;
-                            while (i < jml){
-                                cout << "\nID Roti : " << dataRoti[i].id;
-                                cout << "\nNama Roti : " << dataRoti[i].nama;
-                                cout << "\nHarga Roti : " << dataRoti[i].harga;
-                                cout << "\nStok Roti : " << dataRoti[i].stok;
-                                cout << endl;
-                                i++;
-                            }
+                            cout << "\nID Roti : " << dataRoti[mid].id;
+                            cout << "\nNama Roti : " << dataRoti[mid].nama;
+                            cout << "\nHarga Roti : " << dataRoti[mid].harga;
+                            cout << "\nStok Roti : " << dataRoti[mid].stok;
+                            cout << endl;
                         } else {
                             cout << "\nRoti tidak ditemukan :(\n" << endl;
                         }
                     }
                 } else if (pilihMenuBuyer == 2){
                     int jumlahDataRoti, pilihMetode;
+                    FILE *bantuRoti;
+                    bantuRoti = fopen("roti.txt", "r");
                     
-                    cout << "\nMasukkan jumlah data roti : ";
-                    cin >> jumlahDataRoti;
+                    if (bantuRoti == NULL){
+                        return 1;
+                    }
+                    
+                    int jml = 0;
+                    while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
+                        jml++;
+                    }
+                    fclose(bantuRoti);
+                    
+                    cout << "\nJumlah data roti : " << jml << endl;
                     cout << "Pilih Metode Lihat : " << endl;
                     cout << "1. Ascending" << endl;
                     cout << "2. Descending" << endl;
                     cout << "Masukkan pilihan : ";
                     cin >> pilihMetode;
                     
-                    int jml = 0;
                     if (pilihMetode == 1){
-                        FILE *bantuRoti;
-                        bantuRoti = fopen("roti.txt", "r");
-    
-                        if (bantuRoti == NULL){
-                            return 1;
-                        }
-                        
-                        while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
-                            jml++;
-                        }
-                        fclose(bantuRoti);
-                        
                         for (int i = 0; i < (jml - 1); i++){
                             for (int j = 0; j < (jml - 1 - i); j++){
                                 if (dataRoti[j].id > dataRoti[j+1].id){
@@ -419,17 +413,6 @@ int main(){
                             }
                         }
                     } else if (pilihMetode == 2){
-                        FILE *bantuRoti;
-                        bantuRoti = fopen("roti.txt", "r");
-                        
-                        if (bantuRoti == NULL){
-                            return 1;
-                        }
-                        while (fscanf(bantuRoti, "%d %s %d %d", &dataRoti[jml].id, dataRoti[jml].nama, &dataRoti[jml].harga, &dataRoti[jml].stok) != EOF){
-                            jml++;
-                        }
-                        fclose(bantuRoti);
-                        
                         quickSortId(dataRoti, 0, jml-1);
                         
                     } else {
@@ -444,10 +427,17 @@ int main(){
                         cout << endl;
                         i++;
                     }
-                    cout << "\nMasukkan ID Roti yang akan dibeli : ";
-                    cin >> idBeliRoti;
-                    cout << "Masukkkan jumlah roti yang dibeli : ";
-                    cin >> jumlahBeli;
+                    do{
+                        cout << "\nMasukkan ID Roti yang akan dibeli : ";
+                        cin >> idBeliRoti;
+                        cout << "Masukkkan jumlah roti yang dibeli : ";
+                        cin >> jumlahBeli;
+                        if (jumlahBeli > dataRoti[idBeliRoti].stok){
+                            cout << "jumlah pembelian melebihi stok, tolong kurangi!\n";
+                        } else {
+                            break;
+                        }
+                    } while (jumlahBeli > dataRoti[idBeliRoti].stok);
                     for (int i = 0; i < jml; i++){
                         if (dataRoti[i].id == idBeliRoti){
                             dataRoti[i].stok -= jumlahBeli;
@@ -462,7 +452,6 @@ int main(){
                             }
                         }
                     }
-                    FILE *bantuRoti;
                     bantuRoti = fopen("roti.txt", "w");
                     for (int i = 0; i < jml; i++){
                         fprintf(bantuRoti, "\n%d %s %d %d\n", dataRoti[i].id, dataRoti[i].nama, dataRoti[i].harga, dataRoti[i].stok);
